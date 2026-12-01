@@ -104,7 +104,8 @@ final class Query implements Store {
 		$query = ( $this->query )();
 
 		if ( ! $query instanceof Rows ) {
-			throw new UnexpectedValueException( 'The idempotency store needs a SugarCommerce\Data\Query.' );
+			// Named by ::class, so a copy prefixed by Strauss names its own class.
+			throw new UnexpectedValueException( 'The idempotency store needs a ' . Rows::class . '.' );
 		}
 
 		return $query;
