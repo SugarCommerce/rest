@@ -57,7 +57,7 @@ final class SearchTest extends TestCase {
 						'record' => WidgetRecord::class,
 						'search' => [
 							'find'        => static fn( string $query ) => 'KEY-1' === $query ? Widgets::get( 1 ) : new \WP_Error( 'nope', 'No.' ),
-							'description' => 'Matching licence keys.',
+							'description' => static fn(): string => 'Matching licence keys.',
 						],
 					],
 					'hidden'  => [

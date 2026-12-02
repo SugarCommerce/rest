@@ -241,6 +241,26 @@ final class ApiTest extends TestCase {
 		$this->assertSame( 'Shop mode.', $api->text( 'mode' ) );
 		$this->assertStringContainsString( 'site’s current mode', ( Api::register( 'acme', [ 'namespace' => 'acme/v1' ] ) )->text( 'mode' ) );
 		$this->assertSame( '', $api->text( 'nonsense' ) );
+
+		// Said only when asked: a plugin registering before `init` translates nothing then.
+		$asked = 0;
+		$api   = Api::register(
+			'acme',
+			[
+				'namespace' => 'acme/v1',
+				'strings'   => [
+					'mode' => static function () use ( &$asked ): string {
+						++$asked;
+
+						return 'Shop mode, later.';
+					},
+				],
+			]
+		);
+
+		$this->assertSame( 0, $asked );
+		$this->assertSame( 'Shop mode, later.', $api->text( 'mode' ) );
+		$this->assertSame( 1, $asked );
 	}
 
 	public function test_dates_go_out_as_iso_8601_in_utc_or_null(): void {

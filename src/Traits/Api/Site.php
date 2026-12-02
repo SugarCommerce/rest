@@ -117,6 +117,10 @@ trait Site {
 	 * - `search_query`, `search_types`: the descriptions of /search's `q` and `types`.
 	 * - `changes_types`: the description of /changes' `types`.
 	 *
+	 * Each may be a closure that says it, which is asked only when the words
+	 * are wanted: an API registered as its plugin loads, before `init`, is
+	 * then not translated before WordPress allows.
+	 *
 	 * @param string $key Which.
 	 *
 	 * @return string
@@ -124,6 +128,10 @@ trait Site {
 	 */
 	public function text( string $key ): string {
 		$strings = (array) ( $this->config['strings'] ?? [] );
+
+		if ( isset( $strings[ $key ] ) && $strings[ $key ] instanceof \Closure ) {
+			return (string) ( $strings[ $key ] )();
+		}
 
 		if ( isset( $strings[ $key ] ) && is_string( $strings[ $key ] ) ) {
 			return $strings[ $key ];

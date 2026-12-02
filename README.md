@@ -333,6 +333,13 @@ route's check of the API's area. An add-on's records join both with one call as 
 `Api::get( 'myshop' )->add_resource( 'reviews', [ … ] )`, and its controller
 is handed over on `{prefix}_rest_init` with `$api->add( $controller )`.
 
+Registered as the plugin loads, before `init`, the API must not translate
+anything yet: WordPress complains of a text domain loaded too early. So a
+search's `description`, and each of the `strings` that reword the kit
+(`text()`), may be a closure that says it, asked only when the routes are
+registered or the words are wanted:
+`'strings' => [ 'mode' => static fn() => __( 'Test or live.', 'myshop' ) ]`.
+
 ## ETags, 304 and CORS
 
 `Conditional::apply( $request, $response, $args )` is the one implementation,

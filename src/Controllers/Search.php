@@ -56,7 +56,9 @@ final class Search extends Controller {
 
 		foreach ( $kinds as $kind => $args ) {
 			$record      = $args['record'];
-			$description = (string) ( $args['search']['description'] ?? '' );
+			// A closure is said only now, when the routes are registered.
+			$description = $args['search']['description'] ?? '';
+			$description = $description instanceof \Closure ? (string) $description() : (string) $description;
 
 			$properties[ $kind ] = Schema::list(
 				Schema::object( $record::whole() ),
