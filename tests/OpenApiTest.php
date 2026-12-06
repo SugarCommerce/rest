@@ -212,6 +212,17 @@ final class OpenApiTest extends TestCase {
 		$this->assertArrayHasKey( '/openapi.json', $document['paths'] );
 	}
 
+	/**
+	 * The title is JSON, not HTML: the site's name as it was typed, not as
+	 * WordPress stores it.
+	 */
+	public function test_the_title_has_the_site_name_as_typed(): void {
+		update_option( 'blogname', 'Pat & Co\'s <Shop>' );
+		$this->api();
+
+		$this->assertSame( 'Pat & Co\'s <Shop> API', Api::get( 'acme' )->openapi()->document()['info']['title'] );
+	}
+
 	public function test_the_document_is_served_to_whoever_may_read(): void {
 		$this->api();
 		$this->sign_in();

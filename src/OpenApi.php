@@ -12,6 +12,8 @@ declare( strict_types=1 );
 
 namespace SugarCommerce\Rest;
 
+use SugarCommerce\Support\Site;
+
 /**
  * OpenAPI 3.1, written from what WordPress was told about each route.
  *
@@ -68,7 +70,7 @@ final class OpenApi {
 	 */
 	private function title(): string {
 		$title = $this->config['title'] ?? '%s API';
-		$site  = wp_specialchars_decode( (string) get_bloginfo( 'name' ), ENT_QUOTES );
+		$site  = Site::name();
 
 		return is_callable( $title ) ? (string) $title( $site ) : sprintf( (string) $title, $site );
 	}
