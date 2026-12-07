@@ -237,6 +237,7 @@ final class Api {
 	 *
 	 * @param string               $id     The API's id.
 	 * @param array<string, mixed> $config See register().
+	 * @since 1.0.0
 	 */
 	private function __construct( private readonly string $id, array $config ) {
 		$this->config = $config;

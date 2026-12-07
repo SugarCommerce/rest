@@ -76,6 +76,7 @@ final class Idempotency {
 	 * @param Api      $api      The API.
 	 * @param callable $store    Makes the store: fn(): Store.
 	 * @param int      $lifetime How long a key is remembered, in seconds.
+	 * @since 1.0.0
 	 */
 	public function __construct( private readonly Api $api, callable $store, private readonly int $lifetime = DAY_IN_SECONDS ) {
 		$this->make = $store;

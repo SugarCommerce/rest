@@ -34,6 +34,7 @@ final class Table implements Store {
 	 * A store.
 	 *
 	 * @param string $table The table's full name: `$wpdb->prefix . 'myshop_idempotency_keys'`.
+	 * @since 1.0.0
 	 */
 	public function __construct( private readonly string $table ) {}
 

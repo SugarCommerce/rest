@@ -116,6 +116,7 @@ trait Access {
 	 * registered after the abilities.
 	 *
 	 * @return object|callable|null
+	 * @since 1.0.0
 	 */
 	private function map() {
 		if ( is_string( $this->capabilities ) && ! is_callable( $this->capabilities ) ) {
@@ -131,6 +132,7 @@ trait Access {
 	 * @param array<string, mixed> $definition The definition.
 	 *
 	 * @return array{0: string, 1: string}
+	 * @since 1.0.0
 	 */
 	private function asks( array $definition ): array {
 		return [

@@ -85,6 +85,7 @@ abstract class Controller extends WP_REST_Controller {
 	 * Make the controller.
 	 *
 	 * @param Api|null $api The API, when the class does not name one.
+	 * @since 1.0.0
 	 */
 	public function __construct( ?Api $api = null ) {
 		$this->kit       = $api;

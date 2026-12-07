@@ -62,6 +62,7 @@ final class Changes {
 	 *     @type string $option The option the deletions are kept in. `{prefix}_api_deleted`.
 	 *     @type int    $kept   How many are remembered. 500.
 	 * }
+	 * @since 1.0.0
 	 */
 	public function __construct( private readonly Api $api, array $config = [] ) {
 		$this->option = (string) ( $config['option'] ?? $api->prefix() . '_api_deleted' );

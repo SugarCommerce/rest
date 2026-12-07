@@ -59,6 +59,7 @@ final class OpenApi {
 	 *     @type array           $security    The security schemes, by name: each as OpenAPI writes one.
 	 *                                        An application password over HTTP Basic by default.
 	 * }
+	 * @since 1.0.0
 	 */
 	public function __construct( private readonly Api $api, private readonly array $config = [] ) {}
 

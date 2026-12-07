@@ -79,6 +79,7 @@ final class Query implements Store {
 	 * @param callable|null $update The plugin's update function: fn( int $id, array $data ): bool.
 	 * @param callable|null $delete The plugin's delete function: fn( int $id ): bool.
 	 * @param int           $batch  At most this many expired keys go in one clean.
+	 * @since 1.0.0
 	 */
 	public function __construct(
 		callable $query,

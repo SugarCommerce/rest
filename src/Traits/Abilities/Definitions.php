@@ -133,6 +133,7 @@ trait Definitions {
 	 * @param array<string, mixed> $definition The definition.
 	 *
 	 * @return array<string, mixed>
+	 * @since 1.0.0
 	 */
 	private function input_schema( array $definition ): array {
 		if ( isset( $definition['input_schema'] ) && is_array( $definition['input_schema'] ) ) {
@@ -163,6 +164,7 @@ trait Definitions {
 	 * @param array<string, mixed> $definition The definition.
 	 *
 	 * @return array<string, mixed>|null
+	 * @since 1.0.0
 	 */
 	private static function output_schema( array $definition ): ?array {
 		$output = $definition['output_schema'] ?? $definition['output'] ?? null;
@@ -187,6 +189,7 @@ trait Definitions {
 	 * @param string               $kind       Its kind.
 	 *
 	 * @return array<string, mixed>
+	 * @since 1.0.0
 	 */
 	private function meta( array $definition, string $kind ): array {
 		$mcp = $definition['mcp'] ?? $this->exposure['mcp'];
@@ -215,6 +218,7 @@ trait Definitions {
 	 * @param array<string, mixed> $definition The definition.
 	 *
 	 * @return string
+	 * @since 1.0.0
 	 */
 	private static function kind( array $definition ): string {
 		$kind = $definition['kind'] ?? '';
@@ -228,6 +232,7 @@ trait Definitions {
 	 * @param string $value Anything.
 	 *
 	 * @return string
+	 * @since 1.0.0
 	 */
 	private static function slug( string $value ): string {
 		return trim( (string) preg_replace( '/[^a-z0-9]+/', '-', strtolower( $value ) ), '-' );

@@ -178,6 +178,7 @@ final class Capabilities {
 	 *
 	 * @param string               $id     The set's id.
 	 * @param array<string, mixed> $config See register().
+	 * @since 1.0.0
 	 */
 	private function __construct( string $id, array $config ) {
 		$this->id     = $id;
@@ -497,6 +498,7 @@ final class Capabilities {
 	 * nothing to say why.
 	 *
 	 * @return string
+	 * @since 1.0.0
 	 */
 	private function narrowest(): string {
 		return '' !== $this->parent ? $this->parent : 'manage_options';

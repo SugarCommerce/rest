@@ -78,6 +78,7 @@ final class RateLimit {
 	 *                                         `{prefix}_rate_limits`. See sugarcommerce/security's RateLimit\Stores\Table::schema().
 	 *     @type string                $group  The object-cache group. `{prefix}_rate_limit`.
 	 * }
+	 * @since 1.0.0
 	 */
 	public function __construct( private readonly Api $api, array|false $config = [] ) {
 		$this->config = false === $config ? null : [

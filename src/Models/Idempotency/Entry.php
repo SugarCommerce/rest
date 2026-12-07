@@ -45,6 +45,7 @@ final class Entry {
 	 * @param int      $status      The answer's status: 0 while the first request runs.
 	 * @param string   $response    The answer, as JSON.
 	 * @param int      $id          The row, once stored.
+	 * @since 1.0.0
 	 */
 	public function __construct(
 		public readonly string $hash,

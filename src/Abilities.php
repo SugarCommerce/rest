@@ -232,6 +232,7 @@ final class Abilities {
 	 *
 	 * @param string               $id     The set's id.
 	 * @param array<string, mixed> $config See register().
+	 * @since 1.0.0
 	 */
 	private function __construct( string $id, array $config ) {
 		$this->id        = $id;

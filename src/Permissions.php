@@ -39,6 +39,7 @@ final class Permissions {
 	 * The permissions of an API.
 	 *
 	 * @param Api $api The API.
+	 * @since 1.0.0
 	 */
 	public function __construct( private readonly Api $api ) {}
 

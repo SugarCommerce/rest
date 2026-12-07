@@ -101,6 +101,7 @@ final class Cors {
 	 *     @type RateLimit|null $rate_limit A rate limit whose headers these routes carry, and which is
 	 *                                      reset once they are on. Its API only adds them to its own routes.
 	 * }
+	 * @since 1.0.0
 	 */
 	public function __construct( callable $matches, callable|array $allowed, array $config = [] ) {
 		$this->matches = $matches;
@@ -116,7 +117,9 @@ final class Cors {
 	}
 
 	/**
-	 * Listen.
+	 * Start answering cross-origin requests on these routes: put the
+	 * headers on each answer and answer the preflight, in place of
+	 * WordPress's own CORS headers.
 	 *
 	 * @return self
 	 * @since 1.0.0

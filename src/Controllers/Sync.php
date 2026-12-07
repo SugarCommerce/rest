@@ -50,6 +50,7 @@ final class Sync extends Controller {
 	 * The route, for an API.
 	 *
 	 * @param Api $api The API.
+	 * @since 1.0.0
 	 */
 	public function __construct( Api $api ) {
 		parent::__construct( $api );
