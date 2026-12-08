@@ -414,7 +414,7 @@ All named from the prefix or id: `{prefix}_rest_init`, `{prefix}_rest_request`,
 ## Requirements
 
 * PHP 8.3 or later
-* WordPress 7.1 or later
+* WordPress 7.2 or later
 
 ## License
 
