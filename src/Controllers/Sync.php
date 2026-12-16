@@ -120,13 +120,17 @@ final class Sync extends Controller {
 	}
 
 	/**
-	 * The ids of one table's rows changed after a moment, oldest change first.
+	 * The ids of one table's rows changed since a moment, oldest change first.
 	 *
 	 * Asked of the table directly, deliberately. This is the route an app
 	 * calls every time it wakes, its answer is ids and nothing else, and
 	 * through query classes -- which build every row to hand back its
 	 * number -- eight kinds of record cost half a second on a small site.
 	 * One indexed column, one comparison, ids out.
+	 *
+	 * The moment's own second is in it: a record written later in the second
+	 * a cursor names would otherwise be in no answer. One already told of
+	 * may be told of again.
 	 *
 	 * @param string $table The table, without `$wpdb->prefix`.
 	 * @param string $since A moment, as stored.
@@ -142,7 +146,7 @@ final class Sync extends Controller {
 			$wpdb->prepare(
 				'SELECT id
 				FROM %i
-				WHERE date_modified > %s
+				WHERE date_modified >= %s
 				ORDER BY date_modified ASC, id ASC
 				LIMIT %d',
 				$wpdb->prefix . $table,

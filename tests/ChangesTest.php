@@ -173,6 +173,27 @@ final class ChangesTest extends TestCase {
 		$this->assertSame( '2026-02-10T00:00:00+00:00', $data['cursor'], 'The cursor is now, on the same clock.' );
 	}
 
+	public function test_a_change_in_the_cursors_own_second_is_in_the_next_answer(): void {
+		$this->sync_api();
+		$this->sign_in();
+
+		try {
+			\SugarCommerce\Dates\Clock::freeze( '2026-02-10 00:00:00' );
+
+			$first = json_decode( (string) wp_json_encode( $this->request( 'GET', '/acme/v1/changes', [ 'since' => '2026-02-01T00:00:00Z' ] )->get_data() ), true );
+			$late  = self::row( 'acme_widgets', '2026-02-10 00:00:00' );
+
+			\SugarCommerce\Dates\Clock::freeze( '2026-02-11 00:00:00' );
+
+			$next = json_decode( (string) wp_json_encode( $this->request( 'GET', '/acme/v1/changes', [ 'since' => $first['cursor'] ] )->get_data() ), true );
+		} finally {
+			\SugarCommerce\Dates\Clock::reset();
+		}
+
+		$this->assertSame( [], $first['changed']['widgets'] );
+		$this->assertSame( [ $late ], $next['changed']['widgets'], 'Written after the first answer, in the same second.' );
+	}
+
 	public function test_changes_can_be_asked_for_some_kinds_only(): void {
 		$this->sync_api();
 		$this->sign_in();
