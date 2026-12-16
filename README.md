@@ -352,7 +352,7 @@ For routes other sites call — a headless storefront's catalogue:
 
 ```php
 ( new Cors(
-	fn( WP_REST_Request $request ) => str_starts_with( $request->get_route(), '/myshop/v1/storefront' ),
+	fn( WP_REST_Request $request ) => str_starts_with( Route::of( $request ), '/myshop/v1/storefront' ),
 	[ 'https://shop.example', 'http://localhost:3000' ],   // or fn( $origin ) => the origin to echo, or ''
 	[ 'rate_limit' => Api::get( 'myshop' )->rate_limit() ]
 ) )->init();
@@ -362,6 +362,10 @@ A list matches exactly — scheme, host and port — so a suffix, a subdomain or
 the other scheme is another site. The caller's origin is echoed only when
 allowed, never `*` and never with credentials; `Vary: Origin` always; a
 preflight is a 204.
+
+`Route::of( $request )` is the route in one spelling, for any rule about
+one: WordPress finds `/myshop/v1/ORDERS` too, and `get_route()` gives back
+what was typed, so a rule that compares that can be walked past.
 
 ## The OpenAPI document
 
@@ -407,7 +411,7 @@ All named from the prefix or id: `{prefix}_rest_init`, `{prefix}_rest_request`,
   who may do what, and the abilities for AI assistants.
 * `src/Permissions.php`, `RateLimit.php`, `Idempotency.php` (and
   `src/Idempotency/`), `Changes.php`, `Conditional.php`, `Cors.php`,
-  `OpenApi.php`: the parts.
+  `OpenApi.php`, `Route.php`: the parts.
 * `src/Models/`: data shapes and nothing that does work. `Idempotency/Entry.php`
   is what is kept against an idempotency key: who sent it, the request, the answer.
 
