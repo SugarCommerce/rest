@@ -179,7 +179,10 @@ leaves, so adding a column never adds it to the API. `prime()` fetches each
 `expand`able relation for a whole page with one query; every record carries
 `_links` and passes through `{prefix}_rest_prepare_{name}`;
 `register_rest_field( $api->object_type( 'order' ), … )` adds a field to the
-record and to the OpenAPI document. `Schema` has the shapes that repeat:
+record and to the OpenAPI document. A plugin with a post type or a taxonomy
+called `{prefix}_order` as well gives the API `types`, another prefix for
+these names, or each would have the other's fields. `Schema` has the shapes
+that repeat:
 `money()`, `date()`, `status()`, `stamps()`, `links()`, `object()`, `list()`.
 
 ## Errors

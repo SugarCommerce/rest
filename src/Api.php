@@ -141,6 +141,8 @@ final class Api {
 	 *
 	 *     @type string                    $namespace   The REST namespace: `myshop/v1`.
 	 *     @type string                    $prefix      What every code, hook and name is built from. The id by default.
+	 *     @type string                    $types       What object_type() puts before a resource's name. The prefix by default; another when a
+	 *                                                  post type or a taxonomy has that name, or each has the other's fields.
 	 *     @type string                    $version     The API's own version, apart from the plugin's. `1.0.0`.
 	 *     @type string                    $header      The start of the response headers' names. `X-{Prefix}`.
 	 *     @type callable|null             $test_mode   Whether the site is in test mode. Given, every answer says

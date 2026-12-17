@@ -52,6 +52,22 @@ final class ApiTest extends TestCase {
 		$this->assertSame( '1.0.0', $api->version() );
 	}
 
+	/**
+	 * A plugin with a post type of the same name keeps the two apart.
+	 */
+	public function test_a_resource_can_be_known_by_a_name_of_its_own(): void {
+		$api = Api::register(
+			'acme',
+			[
+				'namespace' => 'acme/v1',
+				'types'     => 'acme_rest',
+			]
+		);
+
+		$this->assertSame( 'acme_rest_order', $api->object_type( 'order' ) );
+		$this->assertSame( 'acme_not_found', $api->code( 'not_found' ) );
+	}
+
 	public function test_the_prefix_is_the_id_unless_given(): void {
 		$api = Api::register( 'acme', [ 'namespace' => 'acme/v1' ] );
 

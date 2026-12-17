@@ -120,7 +120,9 @@ trait Names {
 	 *
 	 * What register_rest_field() is given, and the title of the resource's
 	 * schema: `myshop_order`. Prefixed, because `order` and `product` are
-	 * names other plugins use for theirs.
+	 * names other plugins use for theirs -- and by another prefix (`types`)
+	 * for a plugin with a post type called `myshop_order` too: WordPress
+	 * keeps the fields of both in one list, by name.
 	 *
 	 * @param string $resource The resource, singular.
 	 *
@@ -128,7 +130,9 @@ trait Names {
 	 * @since 1.0.0
 	 */
 	public function object_type( string $resource ): string {
-		return $this->prefix() . '_' . sanitize_key( $resource );
+		$types = (string) ( $this->config['types'] ?? '' );
+
+		return ( '' !== $types ? $types : $this->prefix() ) . '_' . sanitize_key( $resource );
 	}
 
 	/**
