@@ -1,6 +1,6 @@
 {
   "name": "sugarcommerce/rest",
-  "description": "A plugin's REST API and who may use it: controllers, allow-listed shapes, list parameters, ETags, stable error codes, rate limits, idempotency keys, a changes feed, search and an OpenAPI document, with the plugin's own capabilities and its abilities for AI assistants.",
+  "description": "REST APIs for WordPress plugins, with permissions and rate limits.",
   "type": "library",
   "license": "GPL-2.0-or-later",
   "homepage": "https://github.com/sugarcommerce/rest",
