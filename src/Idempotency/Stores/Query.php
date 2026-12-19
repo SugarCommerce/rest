@@ -12,7 +12,7 @@ declare( strict_types=1 );
 
 namespace SugarCommerce\Rest\Idempotency\Stores;
 
-use SugarCommerce\Data\Query as Rows;
+use SugarCommerce\CustomTables\Query as Rows;
 use SugarCommerce\Dates\Timestamp;
 use SugarCommerce\Rest\Idempotency\Store;
 use SugarCommerce\Rest\Models\Idempotency\Entry;
@@ -21,7 +21,7 @@ use UnexpectedValueException;
 /**
  * Keys in the host's own table, through its query class.
  *
- * For a plugin whose tables are sugarcommerce/data components: the rows go
+ * For a plugin whose tables are sugarcommerce/custom-tables components: the rows go
  * through the same query class and the same add/update/delete functions as
  * every other row of the plugin, so its object cache stays right and its
  * hooks fire.
@@ -74,7 +74,7 @@ final class Query implements Store {
 	/**
 	 * A store.
 	 *
-	 * @param callable      $query  Makes the table's query object: a SugarCommerce\Data\Query.
+	 * @param callable      $query  Makes the table's query object: a SugarCommerce\CustomTables\Query.
 	 * @param callable|null $insert The plugin's add function: fn( array $data ): int|false.
 	 * @param callable|null $update The plugin's update function: fn( int $id, array $data ): bool.
 	 * @param callable|null $delete The plugin's delete function: fn( int $id ): bool.

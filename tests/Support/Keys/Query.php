@@ -1,6 +1,6 @@
 <?php
 /**
- * The idempotency keys' query class, as a plugin built on sugarcommerce/data has one.
+ * The idempotency keys' query class, as a plugin built on sugarcommerce/custom-tables has one.
  *
  * @package SugarCommerce\Rest
  */
@@ -9,10 +9,10 @@ declare( strict_types=1 );
 
 namespace SugarCommerce\Rest\Tests\Support\Keys;
 
-use SugarCommerce\Data\Query as Base;
+use SugarCommerce\CustomTables\Query as Base;
 
 /**
- * A real sugarcommerce/data query over `{prefix}acme_idempotency_keys`, which
+ * A real sugarcommerce/custom-tables query over `{prefix}acme_idempotency_keys`, which
  * keeps a note of each claim() and sweep() it is asked for.
  */
 final class Query extends Base {

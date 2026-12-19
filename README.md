@@ -46,7 +46,7 @@ composer require sugarcommerce/rest
 ```
 
 It builds on [sugarcommerce/security](https://github.com/sugarcommerce/security)
-(the rate-limit counters), [sugarcommerce/data](https://github.com/sugarcommerce/data)
+(the rate-limit counters), [sugarcommerce/custom-tables](https://github.com/sugarcommerce/custom-tables)
 (`Query::claim()` and `sweep()` for idempotency keys in a table of your own)
 and [sugarcommerce/dates](https://github.com/sugarcommerce/dates) (UTC dates,
 and one clock a test can stop).
@@ -310,12 +310,12 @@ to the user who sent them.
 The default store is `Stores\Table` on `{prefix}_idempotency_keys`, a table
 your plugin creates with `dbDelta( Stores\Table::schema( $wpdb->prefix .
 'myshop_idempotency_keys', $wpdb->get_charset_collate() ) )`. A plugin whose
-tables are sugarcommerce/data components keeps them through its own query
+tables are sugarcommerce/custom-tables components keeps them through its own query
 class, functions and hooks:
 
 ```php
 'idempotency' => fn() => new Stores\Query(
-	query:  fn() => new Database\Queries\IdempotencyKey(),   // a SugarCommerce\Data\Query
+	query:  fn() => new Database\Queries\IdempotencyKey(),   // a SugarCommerce\CustomTables\Query
 	insert: 'myshop_add_idempotency_key',
 	update: 'myshop_update_idempotency_key',
 	delete: 'myshop_delete_idempotency_key',

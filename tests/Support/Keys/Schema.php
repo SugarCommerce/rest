@@ -1,6 +1,6 @@
 <?php
 /**
- * The idempotency keys table, as a sugarcommerce/data component describes it.
+ * The idempotency keys table, as a sugarcommerce/custom-tables component describes it.
  *
  * @package SugarCommerce\Rest
  */
