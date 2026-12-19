@@ -3,7 +3,7 @@
   "description": "REST APIs for WordPress plugins, with permissions and rate limits.",
   "type": "library",
   "license": "GPL-2.0-or-later",
-  "homepage": "https://github.com/sugarcommerce/rest",
+  "homepage": "https://github.com/SugarCommerce/rest",
   "authors": [
     {
       "name": "David Sherlock",
@@ -105,7 +105,7 @@
     "format:check": "phpcs --standard=phpcs-format.xml.dist"
   },
   "support": {
-    "issues": "https://github.com/sugarcommerce/rest/issues",
-    "source": "https://github.com/sugarcommerce/rest"
+    "issues": "https://github.com/SugarCommerce/rest/issues",
+    "source": "https://github.com/SugarCommerce/rest"
   }
 }

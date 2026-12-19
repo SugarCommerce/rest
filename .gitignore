@@ -1,5 +1,18 @@
-.DS_Store
-.phpunit.result.cache
+# The same file in every SugarCommerce package. What one package alone needs
+# comes last.
+
+# Installs
 /vendor/
+/node_modules/
 composer.lock
+
+# Test runs
+.phpunit.result.cache
+.phpunit.cache/
 phpunit.log
+/test-results/
+/playwright-report/
+
+# Editors and the system
+.DS_Store
+.idea/
