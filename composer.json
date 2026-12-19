@@ -26,35 +26,7 @@
   "repositories": [
     {
       "type": "path",
-      "url": "../custom-tables",
-      "options": {
-        "symlink": false
-      }
-    },
-    {
-      "type": "path",
-      "url": "../dates",
-      "options": {
-        "symlink": false
-      }
-    },
-    {
-      "type": "path",
-      "url": "../security",
-      "options": {
-        "symlink": false
-      }
-    },
-    {
-      "type": "path",
-      "url": "../plugin",
-      "options": {
-        "symlink": false
-      }
-    },
-    {
-      "type": "path",
-      "url": "../support",
+      "url": "../*",
       "options": {
         "symlink": false
       }
